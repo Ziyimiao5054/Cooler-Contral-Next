@@ -1,8 +1,22 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     // AGP 9 ships built-in Kotlin support; applying org.jetbrains.kotlin.android is an error.
     alias(libs.plugins.kotlin.compose)
 }
+
+/**
+ * Release signing material lives **outside** the repository, in `keystore.properties` at the
+ * project root (git-ignored). Without it a release build is produced unsigned, which keeps a clean
+ * clone buildable without shipping a key.
+ *
+ * This has to sit after `plugins {}` — Gradle only allows imports, `buildscript` and
+ * `pluginManagement` before that block.
+ */
+val keystoreProps: Properties? = rootProject.file("keystore.properties")
+    .takeIf { it.exists() }
+    ?.let { file -> Properties().apply { file.inputStream().use { load(it) } } }
 
 android {
     namespace = "dev.cooler.control"
@@ -14,8 +28,19 @@ android {
         minSdk = 26
         targetSdk = 37
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
         vectorDrawables { useSupportLibrary = true }
+    }
+
+    signingConfigs {
+        create("release") {
+            if (keystoreProps != null) {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
     }
 
     /**
@@ -44,6 +69,8 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            // Unsigned when no local keystore is configured; never fall back to the debug key.
+            if (keystoreProps != null) signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

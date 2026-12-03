@@ -19,3 +19,8 @@ captures/
 _ref/
 /dist/
 *.apk
+
+# Release signing material — never committed
+keystore.properties
+*.jks
+*.keystore
