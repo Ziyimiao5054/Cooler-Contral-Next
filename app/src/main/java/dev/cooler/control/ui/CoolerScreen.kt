@@ -994,30 +994,26 @@ private fun SettingsPage(
 
         item { SectionLabel("关于") }
         item {
-            Surface(
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surfaceBright,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("散热器控制", style = MaterialTheme.typography.titleMedium)
+            var aboutOpen by remember { mutableStateOf(false) }
+            SegmentedListItem(
+                shapes = ListItemDefaults.segmentedShapes(0, 1),
+                onClick = { aboutOpen = true },
+                supportingContent = { Text("版本信息、许可与项目主页") },
+                trailingContent = {
                     Text(
-                        "版本 $appVersion",
+                        appVersion.ifBlank { "—" },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Text(
-                        if (state.protocolIncluded) "本构建包含已注册的设备协议" else "本构建不含任何厂商协议实现",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                    Text(
-                        "连接逻辑复用自同项目的 BLE 实现；各品牌协议的实现不随本仓库分发。",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                },
+                content = { Text("关于本应用") },
+            )
+            if (aboutOpen) {
+                AboutSheet(
+                    appVersion = appVersion,
+                    protocolIncluded = state.protocolIncluded,
+                    onDismiss = { aboutOpen = false },
+                )
             }
         }
     }
