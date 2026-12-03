@@ -1,0 +1,21 @@
+# Gradle / IDE
+.gradle
+.kotlin
+build/
+/local.properties
+/.idea
+*.iml
+.DS_Store
+captures/
+
+# ---------------------------------------------------------------------------
+# Proprietary vendor protocol implementations are NOT part of this repository.
+# The `proprietary` product flavour compiles these directories when present;
+# the `open` flavour ships a stub so a clean clone always builds.
+# ---------------------------------------------------------------------------
+/app/src/proprietary/
+
+# Local reference material and scratch output
+_ref/
+/dist/
+*.apk

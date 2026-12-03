@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 导出的诊断包写在缓存目录，通过分享面板交给用户 -->
+    <cache-path name="logs" path="logs/" />
+    <files-path name="internal" path="." />
+    <external-files-path name="external" path="." />
+</paths>

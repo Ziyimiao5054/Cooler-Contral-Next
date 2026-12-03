@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols "counter" glyph for 3. Tinted by Compose Icon(). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,21.3q-1.93,0 -3.63,-0.73T5.42,18.58T3.43,15.62T2.7,12q0,-1.93 0.73,-3.63T5.42,5.42T8.38,3.43T12,2.7q1.93,0 3.63,0.73t2.95,1.99t1.99,2.95T21.3,12q0,1.93 -0.73,3.63t-1.99,2.95t-2.95,1.99T12,21.3Zm-0,-1.4q3.3,0 5.6,-2.3T19.9,12T17.6,6.4T12,4.1T6.4,6.4T4.1,12t2.3,5.6T12,19.9ZM12,12ZM9.33,16.65h3.63q0.71,0 1.21,-0.5t0.5,-1.21V13.32q0,-0.6 -0.35,-0.95T13.48,12q0.49,-0.03 0.84,-0.38t0.35,-0.95V9.06q0,-0.71 -0.5,-1.21t-1.21,-0.5H9.33v1.4h3.63q0.13,0 0.22,0.09t0.09,0.22V11q0,0.13 -0.09,0.22t-0.22,0.09H11.1v1.4h1.86q0.13,0 0.22,0.09t0.09,0.22v1.92q0,0.13 -0.09,0.22t-0.22,0.09H9.33v1.4Z" />
+</vector>

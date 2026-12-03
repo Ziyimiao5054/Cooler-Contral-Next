@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">散热器控制</string>
+    <string name="app_name_short">散热控制</string>
+    <string name="app_description">多品牌半导体散热器控制软件。</string>
+    <string name="notification_channel_name">设备连接</string>
+    <string name="notification_channel_desc">保持与散热器的控制通道连接</string>
+    <string name="notification_title">散热器控制</string>
+</resources>
